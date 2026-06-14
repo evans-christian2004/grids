@@ -1,0 +1,9 @@
+spring.application.name=grids
+spring.datasource.url=jdbc:postgresql://localhost:5432/grids_db
+spring.datasource.username=
+spring.datasource.password=
+spring.jpa.hibernate.ddl-auto=create-drop
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+supabase.jwks-uri=
+logging.level.org.springframework.security=DEBUG
