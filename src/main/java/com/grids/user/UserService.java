@@ -31,6 +31,6 @@ public class UserService {
         createdUser.setUpdatedAt(createTime);
         userRepository.save(createdUser);
 
-        return userMapper.toResponse(createdUser);
+        return userMapper.toCreateResponse(createdUser);
     }
 }
