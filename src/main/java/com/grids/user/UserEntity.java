@@ -17,6 +17,9 @@ public class UserEntity {
     @Column(name = "id", nullable = false, unique = true)
     private UUID id;
 
+    @Column(name = "auth_provider_id", unique = true)
+    private String authProviderID;
+
     @Column(name = "name", nullable = false)
     private String name;
 
