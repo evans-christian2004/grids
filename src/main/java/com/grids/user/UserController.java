@@ -4,9 +4,11 @@ import com.grids.user.dto.CreateUserRequest;
 import com.grids.user.dto.CreateUserResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
 
 @RestController
 public class UserController {
@@ -18,8 +20,15 @@ public class UserController {
 
     @PostMapping("/users")
     public ResponseEntity<?> add(@Valid @RequestBody CreateUserRequest request){
-            CreateUserResponse response = userService.createUser(request);
+        CreateUserResponse response = userService.createUser(request);
 
-            return ResponseEntity.status(201).body(response);
+        return ResponseEntity.status(201).body(response);
+    }
+
+    @GetMapping("/users/{id}")
+    public ResponseEntity<?> get(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt){
+        UserEntity user = userService.getById(id);
+
+
     }
 }

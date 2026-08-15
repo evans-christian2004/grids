@@ -3,8 +3,11 @@ package com.grids.user;
 import com.grids.user.dto.CreateUserRequest;
 import com.grids.user.dto.CreateUserResponse;
 import com.grids.user.exception.UserExistsException;
+import com.grids.user.exception.UserNotFoundException;
 import org.springframework.stereotype.Service;
 import java.time.Instant;
+import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class UserService {
@@ -32,5 +35,11 @@ public class UserService {
         userRepository.save(createdUser);
 
         return userMapper.toCreateResponse(createdUser);
+    }
+
+    public UserEntity getById(UUID request) {
+        Optional<UserEntity> user = userRepository.findById(request);
+
+        return user.orElseThrow(() -> new UserNotFoundException("User not found"));
     }
 }

@@ -58,7 +58,9 @@ When I ask a question or describe a task:
 - AWS services when necessary for hosting an auth/email services
 
 ## Project layout
-- `com.grids.user` — User Feature
+- Features are organized by package under `com.grids` (e.g. `com.grids.user`).
+- Each feature package contains its entity, repository, service, mapper, controller, DTOs, and exceptions.
+- Before answering questions about any feature, read the relevant files in that feature's package to understand what already exists.
 
 ## Conventions
 - Constructor injection only — no `@Autowired` on fields.

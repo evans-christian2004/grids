@@ -2,6 +2,7 @@ package com.grids.user;
 
 import com.grids.user.dto.CreateUserRequest;
 import com.grids.user.dto.CreateUserResponse;
+import com.grids.user.dto.PrivateGetUserResponse;
 import com.grids.user.dto.PublicGetUserResponse;
 import org.springframework.stereotype.Component;
 
@@ -28,12 +29,23 @@ public class UserMapper {
         );
     }
 
-    public PublicGetUserResponse toGetResponse(UserEntity entity){
+    public PublicGetUserResponse toPublicGetResponse(UserEntity entity){
         return new PublicGetUserResponse(
                 entity.getId(),
                 entity.getName(),
                 entity.getUsername(),
                 entity.getDisplayName()
+        );
+    }
+
+    public PrivateGetUserResponse toPrivateGetResponse(UserEntity entity){
+        return new PrivateGetUserResponse(
+                entity.getId(),
+                entity.getName(),
+                entity.getUsername(),
+                entity.getDisplayName(),
+                entity.getEmail(),
+                entity.isVerified()
         );
     }
 }
