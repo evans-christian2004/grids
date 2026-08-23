@@ -19,16 +19,16 @@ public class UserController {
     }
 
     @PostMapping("/users")
-    public ResponseEntity<?> add(@Valid @RequestBody CreateUserRequest request){
-        CreateUserResponse response = userService.createUser(request);
+    public ResponseEntity<?> add(@Valid @RequestBody CreateUserRequest request, @AuthenticationPrincipal Jwt jwt){
+
+        CreateUserResponse response = userService.createUser(request, jwt.getSubject(), jwt.getClaimAsString("email"));
 
         return ResponseEntity.status(201).body(response);
     }
 
-    @GetMapping("/users/{id}")
-    public ResponseEntity<?> get(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt){
-        UserEntity user = userService.getById(id);
-
-
-    }
+//    @GetMapping("/users/{id}")
+//    public ResponseEntity<?> get(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt){
+//        UserEntity user = userService.getById(id);
+//
+//    }
 }

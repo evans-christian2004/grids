@@ -23,4 +23,10 @@ public class GlobalExceptionHandler {
         ErrorResponse userNotFound = new ErrorResponse(LocalDateTime.now(), e.getMessage(), "User not found");
         return new ResponseEntity<>(userNotFound, HttpStatus.NOT_FOUND);
     }
+
+    @ExceptionHandler(RequestEmailMismatchException.class)
+    public ResponseEntity<?> handleRequestEmailMismatchException(UserNotFoundException e) {
+        ErrorResponse userNotFound = new ErrorResponse(LocalDateTime.now(), e.getMessage(), "The email in the request does not match the email in the token");
+        return new ResponseEntity<>(userNotFound, HttpStatus.NOT_FOUND);
+    }
 }

@@ -2,10 +2,12 @@ package com.grids.user;
 
 import com.grids.user.dto.CreateUserRequest;
 import com.grids.user.dto.CreateUserResponse;
+import com.grids.user.exception.RequestEmailMismatchException;
 import com.grids.user.exception.UserExistsException;
 import com.grids.user.exception.UserNotFoundException;
 import org.springframework.stereotype.Service;
 import java.time.Instant;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -19,12 +21,15 @@ public class UserService {
         this.userMapper = userMapper;
     }
 
-    public CreateUserResponse createUser(CreateUserRequest request) {
-        boolean emailExists = userRepository.existsByEmail(request.email());
+    public CreateUserResponse createUser(CreateUserRequest request, String id, String email) {
         boolean usernameExists = userRepository.existsByUsername(request.username());
 
-        if (usernameExists || emailExists) {
-            throw new UserExistsException("Username and/or email already exist");
+        if (usernameExists) {
+            throw new UserExistsException("Username already exist");
+        }
+
+        if (email.equals(request.email())) {
+            throw new RequestEmailMismatchException("The Email in the request and the token email are not the same");
         }
 
         UserEntity createdUser = userMapper.toEntity(request);
