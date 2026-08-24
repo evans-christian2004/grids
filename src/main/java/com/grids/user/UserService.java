@@ -7,7 +7,6 @@ import com.grids.user.exception.UserExistsException;
 import com.grids.user.exception.UserNotFoundException;
 import org.springframework.stereotype.Service;
 import java.time.Instant;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -21,7 +20,7 @@ public class UserService {
         this.userMapper = userMapper;
     }
 
-    public CreateUserResponse createUser(CreateUserRequest request, String id, String email) {
+    public CreateUserResponse createUser(CreateUserRequest request, String authID, String email) {
         boolean usernameExists = userRepository.existsByUsername(request.username());
 
         if (usernameExists) {
@@ -35,6 +34,7 @@ public class UserService {
         UserEntity createdUser = userMapper.toEntity(request);
         Instant createTime = Instant.now();
         createdUser.setCreatedAt(createTime);
+        createdUser.setAuthProviderID(authID);
         createdUser.setVerified(false);
         createdUser.setUpdatedAt(createTime);
         userRepository.save(createdUser);
